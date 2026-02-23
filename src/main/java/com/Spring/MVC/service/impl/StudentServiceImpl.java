@@ -48,7 +48,7 @@ public class StudentServiceImpl implements StudentService {
     public StudentDto updateStudent(long id, AddStudentDto addStudentDto) {
         Student student=studentRepository
                 .findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Student not found with ID: "+id));
+                .orElseThrow(() -> new IllegalArgumentException("Student not found for ID: "+id));
         modelMapper.map(addStudentDto,student);
 
         student=studentRepository.save(student);
